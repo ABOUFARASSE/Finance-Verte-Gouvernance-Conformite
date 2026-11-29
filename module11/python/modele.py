@@ -113,7 +113,7 @@ def exporter(resultats, nom=None):
 
 
 def exporter_pdf(resultats, destination):
-    """Écrit uniquement les tableaux et figures. Destination : chemin ou flux binaire."""
+    """Écrit les sorties et les lectures fournies. Destination : chemin ou flux binaire."""
     from numbers import Real
     from textwrap import fill
 
@@ -206,18 +206,31 @@ def exporter_pdf(resultats, destination):
         axe.legend(loc="upper center", bbox_to_anchor=(.5, -.19), frameon=False,
                    ncol=min(2, len(series)), fontsize=9)
 
+    def lignes_lecture(bloc):
+        lecture = bloc.get("interpretation")
+        return fill(f"Lecture. {lecture}", width=91) if lecture else ""
+
     with mpl.rc_context({"font.family": "DejaVu Serif", "pdf.fonttype": 42,
                          "axes.linewidth": .65, "axes.labelsize": 10}):
-        with PdfPages(destination, metadata={"Title": "Résultats de l’atelier Python"}) as pdf:
+        entete = resultats.get("entete_pdf", {})
+        titre_pdf = entete.get("titre", "Résultats de l’atelier Python")
+        with PdfPages(destination, metadata={"Title": titre_pdf}) as pdf:
             page = Figure(figsize=(largeur / 72, hauteur / 72), facecolor="white")
             y = marge
+            if entete:
+                texte(page, marge, y, titre_pdf, fontsize=17, weight="bold")
+                introduction = fill(entete["introduction"], width=91)
+                texte(page, marge, y + 29, introduction, fontsize=10, linespacing=1.35)
+                y += 50 + 14 * (introduction.count("\n") + 1)
             for cle, nom in [("tableaux", "Tableau"), ("graphiques", "Figure")]:
                 for index, bloc in enumerate(resultats.get(cle, []), 1):
                     titre = fill(f"{nom} {index}. {bloc['titre']}", width=83)
                     espace_titre = 16 * (titre.count("\n") + 1) + 5
                     donnees = construire_tableau(bloc) if cle == "tableaux" else None
                     h = sum(donnees[3]) if donnees else 232
-                    if y + espace_titre + h > hauteur - marge and y > marge:
+                    lecture = lignes_lecture(bloc)
+                    espace_lecture = 10 + 14 * (lecture.count("\n") + 1) if lecture else 0
+                    if y + espace_titre + h + espace_lecture > hauteur - marge and y > marge:
                         pdf.savefig(page)
                         page = Figure(figsize=(largeur / 72, hauteur / 72), facecolor="white")
                         y = marge
@@ -227,6 +240,8 @@ def exporter_pdf(resultats, destination):
                         dessiner_tableau(page, y, donnees)
                     else:
                         dessiner_figure(page, y + 5, bloc)
-                    y += h + 26
+                    if lecture:
+                        texte(page, marge, y + h + 8, lecture, fontsize=10, linespacing=1.35)
+                    y += h + espace_lecture + 26
             if y != marge:
                 pdf.savefig(page)
