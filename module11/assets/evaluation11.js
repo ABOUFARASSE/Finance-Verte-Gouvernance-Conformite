@@ -34,6 +34,36 @@ function student() {
   const summary = $("summary");
   const groups = {"A": "Bloc A · Compréhension du cours", "B": "Bloc B · Analyse et réflexion"};
 
+  const corrections = $("corrections");
+  async function showCorrections() {
+    const data = await api("corrections", credentials.code, {name:credentials.name});
+    corrections.replaceChildren(element("h2", "Corrigés des tentatives remises"));
+    if (data.attempts.length === 0) {
+      corrections.append(element("p","Aucune tentative remise pour ce code."));
+    }
+    for (const attempt of data.attempts) {
+      const details = element("details");
+      details.open = attempt === data.attempts.at(-1);
+      details.append(element("summary", `Tentative ${attempt.number} · ${attempt.questions.length} questions`));
+      const entries = element("ol");
+      for (const item of attempt.questions) {
+        const entry = element("li");
+        entry.append(
+          element("strong", item.prompt),
+          element("p", `Votre réponse — ${item.selected === null ? "Sans réponse" : item.choices[item.selected]}`),
+          element("p", `Réponse attendue — ${item.choices[item.answer]}`)
+        );
+        if (item.explanation) entry.append(element("p", item.explanation));
+        entries.append(entry);
+      }
+      details.append(entries);
+      corrections.append(details);
+    }
+    corrections.hidden = false;
+    message("");
+    corrections.scrollIntoView({block:"start"});
+  }
+
   function showResult(data) {
     active.replaceChildren();
     active.hidden = true;
@@ -43,6 +73,10 @@ function student() {
       summary.append(element("p", `Tentative ${data.attempt} · ${data.correct} / ${data.total} réponses justes · ${decimal.format(data.score)} / 20`));
     }
     if (data.best !== null) summary.append(element("p", `Meilleure note retenue · ${decimal.format(data.best)} / 20`));
+    const review = element("button", "Voir mes corrigés");
+    review.type = "button";
+    review.addEventListener("click", () => work(review, showCorrections));
+    summary.append(review);
     if (!data.complete && data.attempt < 3) {
       const next = element("button", "Commencer la tentative suivante");
       next.type = "button";
@@ -58,6 +92,7 @@ function student() {
     form.hidden = true;
     if (attempt.complete) { showResult(attempt); return; }
     summary.hidden = true;
+    corrections.hidden = true;
     const sheet = element("form");
     sheet.append(element("h2", `Tentative ${attempt.number} sur 3 · ${attempt.questions.length} questions`));
     let n=0;
@@ -104,7 +139,8 @@ function student() {
     e.preventDefault();
     const data = new FormData(form);
     credentials = {code:data.get("code"), name:data.get("name")};
-    work(form.querySelector("button"),start);
+    const button = e.submitter || form.querySelector("button");
+    work(button, button.value === "corrections" ? showCorrections : start);
   });
 }
 function teacher() {

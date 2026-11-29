@@ -7,23 +7,27 @@
 <title>Évaluation · Module 11</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/evaluation11.css">
-<script src="../assets/evaluation11.js?v=contextual-20" type="module"></script>
+<script src="../assets/evaluation11.js?v=explained-3" type="module"></script>
 </head>
 <body data-page="student">
 <header class="sitebar"><div class="wrap"><a class="brand" href="../">Master Finance verte · Module 11</a></div></header>
 <main class="quiz-wrap" id="contenu">
   <h1>Évaluation du module 11</h1>
-  <p>Trois tentatives de 20 questions, avec 5 questions par séance et 10 questions par bloc. Chaque bonne réponse rapporte 1 point. Une réponse fausse ou laissée vide vaut 0 point, sans pénalité. La meilleure note sur 20 est retenue.</p>
+  <p>Trois tentatives de 20 questions, avec 5 questions par séance et 10 questions par bloc. Chaque bonne réponse rapporte 1 point. Une réponse fausse ou laissée vide vaut 0 point, sans pénalité. La meilleure note sur 20 est retenue. Le corrigé est accessible après chaque remise.</p>
   <form id="access" class="quiz-panel">
     <label for="name">Prénom et nom</label>
     <input id="name" name="name" autocomplete="name" minlength="2" maxlength="120" required>
     <label for="code">Code individuel</label>
     <input id="code" name="code" type="password" autocomplete="off" maxlength="8" pattern="[A-Za-z2-9]{8}" required>
-    <button type="submit">Commencer ou reprendre</button>
+    <div class="quiz-actions">
+      <button type="submit">Commencer ou reprendre</button>
+      <button type="submit" value="corrections">Voir mes corrigés</button>
+    </div>
   </form>
   <p id="notice" class="quiz-notice" role="status" aria-live="polite"></p>
   <section id="active" hidden aria-label="Tentative en cours"></section>
   <section id="summary" class="quiz-panel" hidden aria-label="Résultat de la tentative"></section>
+  <section id="corrections" class="quiz-panel" hidden aria-label="Corrigés des tentatives remises"></section>
 </main>
 </body>
 </html>

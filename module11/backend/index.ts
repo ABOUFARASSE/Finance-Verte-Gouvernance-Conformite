@@ -11,7 +11,7 @@ const send = (data: unknown, status = 200) => new Response(JSON.stringify(data),
 const url = Deno.env.get("SUPABASE_URL");
 const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 const adminActions = new Set(["results", "set_open", "delete_result"]);
-const studentActions = new Set(["start", "submit"]);
+const studentActions = new Set(["start", "submit", "corrections"]);
 
 async function digest(value: string) {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
