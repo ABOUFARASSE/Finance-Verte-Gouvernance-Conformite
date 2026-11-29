@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Résultats enseignant · Module 11</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/evaluation11.css">
+<script src="../assets/evaluation11.js" type="module"></script>
+</head>
+<body data-page="teacher">
+<header class="sitebar"><div class="wrap"><a class="brand" href="../">Master Finance verte · Module 11</a></div></header>
+<main class="quiz-wrap" id="contenu">
+  <h1>Résultats du module 11</h1>
+  <form id="access" class="quiz-panel">
+    <label for="code">Code enseignant</label>
+    <input id="code" name="code" type="password" autocomplete="off" maxlength="24" required>
+    <button type="submit">Accéder aux résultats</button>
+  </form>
+  <p id="notice" class="quiz-notice" role="status" aria-live="polite"></p>
+  <section id="active" hidden aria-label="Gestion de l’évaluation">
+    <p id="state"></p>
+    <div class="quiz-actions">
+      <button id="gate" type="button"></button>
+      <button id="refresh" type="button">Actualiser</button>
+      <button id="download" type="button">Télécharger les résultats en CSV</button>
+      <button id="logout" type="button">Quitter</button>
+    </div>
+    <p id="count"></p>
+    <div class="quiz-scroll">
+      <table id="results">
+        <thead><tr><th scope="col">Étudiant</th><th scope="col">Identifiant</th><th scope="col">Tentative</th><th scope="col">Réponses justes</th><th scope="col">Note /20</th><th scope="col">Meilleure note /20</th><th scope="col">Remise (Maroc)</th><th scope="col">Action</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>
