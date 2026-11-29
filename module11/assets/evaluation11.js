@@ -32,7 +32,7 @@ async function work(button, fn) {
 function student() {
   let credentials;
   const summary = $("summary");
-  const groups = {"A": "Bloc A · Questions de cours", "B": "Bloc B · Analyse et réflexion"};
+  const groups = {"A": "Bloc A · Compréhension du cours", "B": "Bloc B · Analyse et réflexion"};
 
   function showResult(data) {
     active.replaceChildren();
@@ -74,7 +74,6 @@ function student() {
           label.className = "quiz-option";
           const input = element("input");
           input.type="radio";
-          input.required=true;
           input.name=String(q.id);
           input.value=String(i);
           label.append(input,element("span",choice));
@@ -89,8 +88,12 @@ function student() {
     sheet.append(submit);
     sheet.addEventListener("submit", e => {
       e.preventDefault();
-      if (!window.confirm("Confirmer la remise de cette tentative ?")) return;
       const answers = Object.fromEntries(new FormData(sheet));
+      const blank = attempt.questions.length - Object.keys(answers).length;
+      const confirmation = blank > 0
+        ? `Il reste ${blank} question(s) sans réponse, à 0 point. Confirmer la remise ?`
+        : "Confirmer la remise de cette tentative ?";
+      if (!window.confirm(confirmation)) return;
       work(submit, async () => showResult(await api("submit",credentials.code,{attempt:attempt.id, answers})));
     });
     active.replaceChildren(sheet);
